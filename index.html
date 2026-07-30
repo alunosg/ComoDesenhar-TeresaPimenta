@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender a Desenhar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #FBF7EE;
+            --paper-line: #E4DCC8;
+            --graphite: #2E2B28;
+            --graphite-soft: #5A554D;
+            --pencil-blue: #3E6990;
+            --pencil-red: #C1443C;
+            --pencil-green: #7A9B57;
+            --cork: #C9A876;
+            --cork-dark: #B08F5C;
+            --tape: #F2E4B8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #DDD5C0;
+            font-family: 'Nunito Sans', sans-serif;
+            color: var(--graphite);
+            display: flex;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+
+        .notebook {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            background:
+                repeating-linear-gradient(to bottom,
+                    transparent 0px, transparent 33px,
+                    var(--paper-line) 33px, var(--paper-line) 34px),
+                var(--paper);
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18), 0 2px 0 rgba(0, 0, 0, 0.05);
+            padding: 56px 48px 48px 88px;
+            overflow: hidden;
+        }
+
+        .spiral {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 56px;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.06), transparent 60%);
+        }
+
+        .spiral::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            bottom: 20px;
+            left: 26px;
+            width: 2px;
+            background: repeating-linear-gradient(to bottom,
+                    #9A9284 0px, #9A9284 3px,
+                    transparent 3px, transparent 34px);
+        }
+
+        .ring {
+            position: absolute;
+            left: 14px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 4px solid #A39A88;
+            background:
+                radial-gradient(circle at 35% 35%, #DDD5C0 0%, transparent 40%),
+                #C6BEA9;
+        }
+
+        header.cover {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        header.cover h1 {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 64px;
+            line-height: 1;
+            margin: 0 0 8px 0;
+            color: var(--graphite);
+            transform: rotate(-1deg);
+        }
+
+        header.cover .tagline {
+            font-size: 16px;
+            color: var(--graphite-soft);
+            margin: 0;
+            font-style: italic;
+        }
+
+        header.cover .underline {
+            display: block;
+            width: 220px;
+            height: 6px;
+            margin: 10px auto 0;
+            border-radius: 3px;
+            background: var(--pencil-red);
+            opacity: 0.65;
+            transform: rotate(-1deg);
+        }
+
+        h2.section-title {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 38px;
+            margin: 0 0 4px 0;
+            color: var(--graphite);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2.section-title svg {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: var(--graphite-soft);
+            margin: 0 0 22px 0;
+        }
+
+        section {
+            margin-bottom: 52px;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* CATEGORIAS */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .lesson-card {
+            background: #fff;
+            border: 2px solid var(--graphite);
+            border-radius: 10px;
+            padding: 14px 10px 12px;
+            text-align: center;
+            position: relative;
+            transition: transform .18s ease, box-shadow .18s ease;
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px) rotate(-1deg);
+            box-shadow: 4px 6px 0 var(--graphite);
+        }
+
+        .lesson-card.active {
+            box-shadow: 4px 6px 0 var(--pencil-red);
+            border-color: var(--pencil-red);
+        }
+
+        .lesson-card .num {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--pencil-red);
+            position: absolute;
+            top: 6px;
+            left: 10px;
+        }
+
+        .lesson-card svg {
+            width: 64px;
+            height: 64px;
+            margin-top: 10px;
+        }
+
+        .lesson-card .title {
+            font-weight: 800;
+            font-size: 13px;
+            margin-top: 8px;
+            color: var(--graphite);
+        }
+
+        .lesson-card .count {
+            font-size: 11px;
+            color: var(--graphite-soft);
+            margin-top: 2px;
+        }
+
+        /* GALERIA / MURAL DE CORTIÇA */
+        .board {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 0, 0, 0.05) 0, transparent 3%),
+                radial-gradient(circle at 80% 60%, rgba(0, 0, 0, 0.05) 0, transparent 3%),
+                var(--cork);
+            border: 2px solid var(--cork-dark);
+            border-radius: 10px;
+            padding: 30px 24px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 8px;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .board .empty-msg {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            align-self: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 10px 10px 26px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            width: 118px;
+            position: relative;
+        }
+
+        .polaroid:nth-child(odd) {
+            transform: rotate(-4deg);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .polaroid:nth-child(3n) {
+            transform: rotate(-2deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 2;
+            transition: transform .15s ease;
+        }
+
+        .polaroid .drawing-img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+            background: #F6F2E9;
+            cursor: zoom-in;
+        }
+
+        .polaroid .tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 44px;
+            height: 18px;
+            background: var(--tape);
+            opacity: 0.85;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+
+        .polaroid .cap {
+            font-size: 11px;
+            text-align: center;
+            margin-top: 6px;
+            color: var(--graphite-soft);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 44px;
+            font-size: 13px;
+            color: var(--graphite-soft);
+            font-style: italic;
+        }
+
+        /* MODAL / TELA CHEIA */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 17, 14, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity .2s ease;
+        }
+
+        .lightbox-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: min(900px, 92vw);
+            max-height: 88vh;
+            transform: scale(0.95);
+            transition: transform .2s ease;
+        }
+
+        .lightbox-overlay.open .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-content img {
+            display: block;
+            max-width: 100%;
+            max-height: 88vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            background: #fff;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--pencil-red);
+            border: 3px solid #fff;
+            color: #fff;
+            font-size: 20px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            transition: transform .15s ease;
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width:760px) {
+            .notebook {
+                padding: 44px 20px 32px 56px;
+            }
+
+            header.cover h1 {
+                font-size: 44px;
+            }
+
+            .lesson-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .spiral {
+                width: 36px;
+            }
+
+            .ring {
+                left: 8px;
+                width: 18px;
+                height: 18px;
+            }
+
+            .spiral::before {
+                left: 17px;
+            }
+
+            .lightbox-close {
+                top: -14px;
+                right: -8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .lesson-card,
+            .polaroid,
+            .lightbox-overlay,
+            .lightbox-content {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="notebook" id="notebook">
+        <div class="spiral" id="spiral"></div>
+
+        <header class="cover">
+            <h1>Aprender a Desenhar</h1>
+            <span class="underline"></span>
+            <p class="tagline">Do rabisco ao traço certo — um caderno de aulas e desenhos.</p>
+        </header>
+
+        <section class="lessons">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--pencil-blue)" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M4 20 L16 8 L19 11 L7 23 Z" />
+                    <path d="M14 6 L18 10" />
+                    <path d="M4 20 L4 20" />
+                </svg>
+                Como desenhar
+            </h2>
+            <p class="section-sub">Clique em uma categoria para ver os desenhos.</p>
+            <div class="lesson-grid" id="lessonGrid">
+
+                <div class="lesson-card" data-category="animais">
+                    <span class="num">01</span>
+                    <svg viewBox="0 0 64 64" fill="none" stroke="var(--graphite)" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="30" cy="34" rx="18" ry="10" />
+                        <path d="M46 30 L56 24 M46 38 L56 44" stroke="var(--pencil-green)" />
+                        <circle cx="16" cy="30" r="2" fill="var(--graphite)" />
+                    </svg>
+                    <div class="title">Animais</div>
+                    <div class="count">5 desenhos</div>
+                </div>
+
+                <div class="lesson-card" data-category="retratos">
+                    <span class="num">02</span>
+                    <svg viewBox="0 0 64 64" fill="none" stroke="var(--graphite)" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="32" cy="24" r="12" />
+                        <path d="M16 54 Q32 38 48 54" />
+                        <circle cx="27" cy="22" r="1.5" fill="var(--graphite)" />
+                        <circle cx="37" cy="22" r="1.5" fill="var(--graphite)" />
+                    </svg>
+                    <div class="title">Retratos</div>
+                    <div class="count">4 desenhos</div>
+                </div>
+
+                <div class="lesson-card" data-category="categoria3">
+                    <span class="num">03</span>
+                    <svg viewBox="0 0 64 64" fill="none" stroke="var(--graphite)" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 26 h24 v18 a12 12 0 0 1 -24 0 Z" />
+                        <path d="M42 30 h6 a6 6 0 0 1 0 12 h-6" />
+                        <path d="M22 18 q2 -4 0 -8 M30 18 q2 -4 0 -8 M38 18 q2 -4 0 -8" stroke="var(--pencil-blue)" />
+                    </svg>
+                    <div class="title">coisas do dia a dia</div>
+                    <div class="count">4 desenhos</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="gallery">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--pencil-red)" stroke-width="2" stroke-linecap="round">
+                    <rect x="4" y="4" width="16" height="16" rx="1" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="M4 16 L9 11 L13 15 L16 12 L20 16" />
+                </svg>
+                Desenhos
+            </h2>
+            <p class="section-sub" id="gallerySub">Escolha uma categoria acima para ver o mural.</p>
+            <div class="board" id="board">
+                <span class="empty-msg">Selecione uma categoria acima ☝</span>
+            </div>
+        </section>
+
+        <footer>feito à mão, um traço de cada vez ✎</footer>
+    </div>
+
+    <!-- MODAL DE IMAGEM AMPLIADA -->
+    <div class="lightbox-overlay" id="lightboxOverlay">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
+            <img id="lightboxImg" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // ------- DADOS DAS GALERIAS -------
+        // Para trocar as imagens, só editar o "src" de cada item abaixo.
+        const galleries = {
+            animais: {
+                titulo: "Desenhos de animais",
+                itens: [
+                    { src: "Axalote.png", alt: "Desenho de animal 1" },
+                    { src: "cachoro.png", alt: "Desenho de animal 2" },
+                    { src: "gato.png", alt: "Desenho de animal 3" },
+                    { src: "girafa.png", alt: "Desenho de animal 4" },
+                    { src: "peixe.png", alt: "Desenho de animal 5" }
+                ]
+            },
+            retratos: {
+                titulo: "Desenhos de pessoas",
+                itens: [
+                    { src: "menina.png", alt: "Desenho de retrato 1" },
+                    { src: "meninainteira.png", alt: "Desenho de retrato 2" },
+                    { src: "menino.png", alt: "Desenho de retrato 3" },
+                    { src: "meninointeiro.png", alt: "Desenho de retrato 4" }
+                ]
+            },
+            categoria3: {
+                titulo: "Coisas do dia a dia",
+                itens: [
+                    { src: "carro.png", alt: "Desenho de retrato 1" },
+                    { src: "hamburguer.png", alt: "Desenho de retrato 2" },
+                    { src: "cama.png", alt: "Desenho de retrato 3" },
+                    { src: "arvore.png", alt: "Desenho de retrato 4" }
+                ]
+            }
+        };
+
+        const board = document.getElementById('board');
+        const gallerySub = document.getElementById('gallerySub');
+        const cards = document.querySelectorAll('.lesson-card');
+
+        // ------- MODAL / LIGHTBOX -------
+        const lightboxOverlay = document.getElementById('lightboxOverlay');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        function openLightbox(src, alt) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt;
+            lightboxOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        // fecha clicando fora da imagem (no fundo escuro)
+        lightboxOverlay.addEventListener('click', (e) => {
+            if (e.target === lightboxOverlay) closeLightbox();
+        });
+
+        // fecha com a tecla Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightboxOverlay.classList.contains('open')) {
+                closeLightbox();
+            }
+        });
+
+        function renderGallery(categoryKey) {
+            const data = galleries[categoryKey];
+            if (!data) return;
+
+            gallerySub.textContent = data.titulo;
+            board.innerHTML = '';
+
+            if (data.itens.length === 0) {
+                const msg = document.createElement('span');
+                msg.className = 'empty-msg';
+                msg.textContent = 'Ainda não tem desenhos aqui.';
+                board.appendChild(msg);
+                return;
+            }
+
+            data.itens.forEach(item => {
+                const polaroid = document.createElement('div');
+                polaroid.className = 'polaroid';
+
+                const tape = document.createElement('span');
+                tape.className = 'tape';
+                polaroid.appendChild(tape);
+
+                const img = document.createElement('img');
+                img.className = 'drawing-img';
+                img.src = item.src;
+                img.alt = item.alt;
+                img.onerror = function () {
+                    // fallback caso a imagem não exista ainda
+                    this.style.display = 'none';
+                    const placeholder = document.createElement('div');
+                    placeholder.style.cssText = 'height:80px;display:flex;align-items:center;justify-content:center;background:#F6F2E9;font-size:11px;color:#999;text-align:center;padding:4px;';
+                    placeholder.textContent = 'imagem pendente';
+                    this.parentNode.insertBefore(placeholder, this);
+                };
+                // clique na foto abre a imagem em tela maior
+                img.addEventListener('click', () => openLightbox(item.src, item.alt));
+                polaroid.appendChild(img);
+
+                board.appendChild(polaroid);
+            });
+        }
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                const category = card.getAttribute('data-category');
+                renderGallery(category);
+            });
+        });
+
+        // gera os anéis do espiral proporcionalmente à altura do caderno
+        const notebook = document.getElementById('notebook');
+        const spiral = document.getElementById('spiral');
+        function buildRings() {
+            spiral.innerHTML = '';
+            const h = notebook.offsetHeight;
+            const count = Math.floor((h - 40) / 34);
+            for (let i = 0; i < count; i++) {
+                const ring = document.createElement('div');
+                ring.className = 'ring';
+                ring.style.top = (20 + i * 34 - 5) + 'px';
+                spiral.appendChild(ring);
+            }
+        }
+        window.addEventListener('load', buildRings);
+        window.addEventListener('resize', buildRings);
+        // recalcula os anéis sempre que a galeria mudar de tamanho
+        const observer = new MutationObserver(buildRings);
+        observer.observe(board, { childList: true });
+    </script>
+
+</body>
+
+</html>
